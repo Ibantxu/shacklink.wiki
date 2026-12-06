@@ -6,18 +6,18 @@ Esta página documenta el funcionamiento interno de **ShackLink** para radioafic
 
 ## 1. Visión general de la arquitectura
 
-ShackLink elimina la necesidad de direcciones IP públicas, apertura de puertos (NAT/UPnP) o servidores VPN centrales que vean el tráfico en claro mediante una arquitectura híbrida en tres planos:
+ShackLink elimina la necesidad de direcciones IP públicas, apertura de puertos (NAT/UPnP) o servidores VPN centrales que vean el tráfico en claro mediante una arquitectura en tres capas:
 
-1. **Plano de Transporte P2P (NKN / TUNA):** enrutamiento descentralizado sobre claves públicas criptográficas (`Ed25519`) sin depender de direcciones IP.
-2. **Plano de Relé de Baja Latencia (Flota NOC):** 7 nodos relé propios distribuidos en centros de datos europeos (`TUNA` / `TCP-UDP`) que garantizan la conectividad directa incluso bajo doble CGNAT móvil 4G/5G con latencias mínimas.
-3. **Plano de Control y Cuotas (API NOC):** servidor central que valida indicativos, emite credenciales de sesión firmadas y audita el consumo unidireccional de tráfico sin inspeccionar jamás el contenido de los túneles.
+1. **Plano de Transporte Descentralizado (NKN / TUNA):** enrutamiento P2P sobre claves públicas criptográficas (`Ed25519`) sin depender de direcciones IP.
+2. **Malla Escalable de Nodos Relé de Baja Latencia:** nodos relé distribuidos en la red TUNA cuya capacidad crece dinámicamente con el número de usuarios, garantizando conectividad directa incluso bajo doble CGNAT móvil 4G/5G.
+3. **Plano de Activación y Cuotas (API NOC):** servicio ligero de verificación de indicativos y auditoría de cuotas que nunca participa en el plano de datos ni puede inspeccionar el contenido cifrado de los túneles.
 
 ---
 
 ## 2. Cómo se establece un túnel sin abrir puertos
 
 Cuando una **Estación** arranca (`shacklink station`):
-1. Genera (o carga desde su bóveda cifrada) un par de claves criptográficas persistentes **Ed25519**. Su dirección en la red NKN se deriva directamente de su clave pública.
+1. Genera (o carga desde su bóveda cifrada) un par de claves criptográficas persistentes **Ed25519**. Su dirección en la red descentralizada se deriva directamente de su clave pública.
 2. Abre conexiones salientes TLS/WebSocket hacia varios nodos semilla de la red NKN y hacia los relés TUNA activos, manteniendo un canal de escucha permanente sin ningún puerto entrante abierto en el router local.
 3. Cuando el **Cliente** desea conectar (`shacklink client`), resuelve la clave pública de la estación emparejada, negocia un túnel **TUNA** cifrado de extremo a extremo a través del relé con menor latencia y abre los sockets locales en la interfaz de bucle invertido (`127.0.0.1`) del cliente.
 
@@ -35,8 +35,8 @@ ShackLink está diseñado desde su núcleo para impedir que pueda utilizarse com
 Antes de operar, cada estación debe demostrar la titularidad de un indicativo válido mediante desafío criptográfico temporal enviado al correo electrónico registrado en **HamQTH** o vía correo de radioafición **Winlink** (`INDICATIVO@winlink.org`).
 
 ### B) Emparejamiento mutuo y ACL local
-* El comando `shacklink pair-code` genera un token efímero de un solo uso con caducidad estricta de **5 minutos**, que contiene la clave pública de la estación y un secreto de desafío.
-* Al ejecutar `shacklink pair`, el cliente y la estación intercambian sus claves públicas. La estación registra la clave pública del cliente en su lista local de control de acceso (`authorized_clients`).
+* El comando `shacklink pair-code` (o el botón equivalente en la GUI) genera un token efímero de un solo uso con validez de **24 horas**, que contiene la clave pública de la estación y un secreto de desafío.
+* Al emparejarse, el cliente y la estación intercambian sus claves públicas. La estación registra la clave pública del cliente en su lista local de control de acceso (`authorized_clients`).
 * Cualquier paquete entrante que no esté firmado por una clave pública presente en la ACL local de la estación es descartado silenciosamente antes de abrir ningún socket.
 
 ### C) Lista blanca estricta de puertos en `127.0.0.1`
@@ -53,4 +53,4 @@ Las claves privadas de identidad y los tokens de sesión nunca se guardan en tex
 
 * **Limitador de ancho de banda (`3,5 Mbps` sostenidos):** cada túnel incorpora un regulador *Token Bucket* configurado a `3,5 Mbps`, suficiente para operar Escritorio Remoto fluido, cascadas SDR en OpenWebRX+ y enlaces digitales, evitando la saturación de enlaces 4G/5G o abusos de descarga masiva.
 * **Medición unidireccional:** la estación contabiliza exclusivamente los bytes leídos desde los servicios locales y enviados hacia el cliente (**Estación → Cliente**). El tráfico de control ascendiente (**Cliente → Estación**) no consume cuota.
-* **Telemetría periódica:** mientras hay una sesión activa, la estación reporta bloques de consumo firmado a la API NOC. Si el saldo llega a `0 MB`, los túneles se cierran limpiamente hasta que el operador recargue un nuevo bono.
+* **Resiliencia ante cortes de red:** los túneles P2P se negocian directamente entre estación y cliente sobre NKN/TUNA. Si la API de control sufre una interrupción temporal, las sesiones activas y los emparejamientos ya autorizados continúan funcionando con normalidad.
