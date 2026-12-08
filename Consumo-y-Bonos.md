@@ -2,7 +2,7 @@
 
 En ShackLink **solo se contabilizan los datos que bajan desde tu estación hacia tu portátil o PC remoto** (imagen de pantalla o audio SDR). Mover el dial, cambiar de banda o enviar texto/PTT apenas consume unos pocos kilobytes y no gasta tu saldo.
 
-Además, **los bonos no caducan nunca**: si compras 50 GB hoy, puedes gastarlos a lo largo de varios meses o años.
+Además, **los bonos no caducan nunca**: si compras 50 GB hoy, puedes gastarlos a lo largo de varios meses o años, y puedes recargar en cualquier momento desde **[ea2nn.com/shacklink/](https://ea2nn.com/shacklink/)**.
 
 ### Tabla orientativa de horas de uso por actividad
 
@@ -20,7 +20,10 @@ Además, **los bonos no caducan nunca**: si compras 50 GB hoy, puedes gastarlos 
 * **Bono Estación Base (150 GB — 12 €):** pensado para operadores que se conectan casi a diario desde el trabajo, segunda residencia o portátil.
 * **Bono Radioclub / BBS (400 GB — 25 €):** diseñado para estaciones colectivas compartidas entre varios socios, nodos Packet 24/7 o receptores SDR comunitarios con uso intensivo.
 
+### Control automático al agotar el saldo
+Si tu estación llega a **`0.00 GB`**, el supervisor integrado realiza un **cierre limpio automático** y muestra el aviso de recarga en pantalla para evitar consumos no deseados o bloqueos. En cuanto recargues tu indicativo en [ea2nn.com/shacklink/](https://ea2nn.com/shacklink/), puedes volver a operar al instante.
+
 ### Consejos para ahorrar datos en Escritorio Remoto (Windows)
 1. **Reduce la profundidad de color:** antes de pulsar *Conectar* en Escritorio Remoto de Windows, pulsa en *Mostrar opciones → Pantalla* y cambia el color de *32 bits* a **16 bits**. La imagen se ve igual de nítida para operar radio y ahorra casi un 40 % de datos.
 2. **Desactiva el fondo de pantalla:** en la pestaña *Experiencia* de Escritorio Remoto, desmarca *Fondo de escritorio*.
-3. **Consulta tu saldo cuando quieras:** en la ventana de ShackLink (o ejecutando `shacklink status`) verás siempre los megabytes exactos que te quedan disponibles.
+3. **Consulta tu saldo cuando quieras:** en la ventana principal de ShackLink (incluso en modo solo lectura desde otra sesión RDP) o ejecutando `shacklink status` verás siempre los GB exactos disponibles.

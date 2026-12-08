@@ -2,9 +2,16 @@
 
 Por seguridad, ShackLink nunca expone toda la red local de tu cuarto de radio, sino únicamente los puertos locales (`127.0.0.1`) estrictamente necesarios para cada perfil operativo.
 
-### Tabla de perfiles preconfigurados
+### Acceso directo en 1 clic desde la aplicación gráfica (v1.2.0)
+Si utilizas la aplicación gráfica (**ShackLink**), al conectar en modo **Cliente** no necesitas recordar puertos:
+* En el perfil **Cuarto de radio (`shack`)** dispones de los botones **Abrir Escritorio Remoto** y **Copiar dirección CAT (`127.0.0.1:14532`)**.
+* En el perfil **Escuchar SDR (`sdr`)** dispones del botón **Abrir OpenWebRX+ en el navegador**.
 
-Al conectar desde el PC cliente (`shacklink client --station INDICATIVO --profile NOMBRE`), los puertos remotos de la estación se mapean en tu equipo local (`127.0.0.1`):
+---
+
+### Tabla completa de perfiles preconfigurados
+
+Al conectar desde la GUI o consola (`shacklink client --station INDICATIVO --profile NOMBRE`), los puertos remotos de la estación se mapean en tu equipo local (`127.0.0.1`):
 
 * **`shack` (Cuarto de radio Windows/Linux):**
   * Escritorio Remoto (RDP): `127.0.0.1:13389` → Estación `3389/tcp`
@@ -27,4 +34,3 @@ Al conectar desde el PC cliente (`shacklink client --station INDICATIVO --profil
 Por defecto, la estación habilita los perfiles base (`shack`, `sdr`, `packet`). Si deseas permitir también `pistar`, `dvswitch` o algún puerto específico de radioafición dentro de la lista blanca (como VNC `5900` o `rtl_tcp` `1234`), arranca la estación añadiendo `--profiles` y `--allow-ports`:
 
     shacklink station --callsign TU_INDICATIVO --profiles shack,sdr,packet,pistar,dvswitch --allow-ports tcp:5900,tcp:1234
-
