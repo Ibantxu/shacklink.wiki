@@ -4,24 +4,32 @@ ShackLink es un proyecto vivo desarrollado desde **Casillas Radio Club (EA4RKC)*
 
 ---
 
-## Versión actual: `v1.1.1` (Estable — Publicada)
-* **Túneles P2P cifrados E2E** sobre la red descentralizada **NKN/TUNA** con nodos relé escalables de baja latencia.
-* **Aplicaciones gráficas (`GUI`) y de consola (`CLI`)** para Windows 64-bit, Linux x86_64 y Raspberry Pi (ARM64 y ARMv7).
+## Versión actual: `v1.2.0` (Estable — Publicada)
+
+### Novedades incorporadas en `v1.1.2` y `v1.2.0`
+* **Instalador nativo para Windows (`ShackLink-Setup-windows-amd64.exe`):** asistente clásico (*Siguiente → Siguiente → Finalizar*) con elección de carpeta, accesos directos y actualizaciones limpias que conservan siempre tu bóveda y tus GB.
+* **Interfaz gráfica rediseñada «en 2 tarjetas»:** separación clara entre *Mi cuarto de radio (Estación)* y *Conectarme desde fuera (Cliente)*, botones de lanzamiento en 1 clic (Escritorio Remoto, OpenWebRX+, copia de CAT) y consola técnica oculta bajo desplegable.
+* **Interruptor de servicio 24/7 en 1 clic:** activa o desactiva el arranque desatendido en Windows (`S4U`) y Linux (`systemd`) desde la propia ventana sin abrir PowerShell ni terminal.
+* **Ruta de datos única, importador 1 clic y soporte multiusuario:** carpeta estándar del sistema (`%LOCALAPPDATA%\ShackLink` / `~/.config/shacklink`), importador seguro desde carpetas antiguas y detección automática con modo monitor de solo lectura entre distintas cuentas de Windows.
+* **Estabilidad en sesiones largas (SDR, SSTV, WEFAX, WSJT-X):** 3 túneles multipath simultáneos con conmutación automática y recuperación continua tras reinicios de nodos relé.
+* **Blindaje de saldo:** liquidación frecuente y corte limpio automático al alcanzar `0.00 GB`.
+
+### Base consolidada desde `v1.1.x`
+* **Túneles P2P cifrados E2E** sobre la red descentralizada **NKN/TUNA** con flota propia de nodos relé de baja latencia.
+* **Binarios nativos** para Windows 64-bit, Linux x86_64 y Raspberry Pi (ARM64 y ARMv7).
 * **Perfiles listos para operar:** `shack` (RDP + Hamlib CAT + flrig/DXSpider), `sdr` (OpenWebRX+ / SpyServer), `packet` (LinBPQ AXUDP), `pistar` y `dvswitch`.
-* **Arranque desatendido 24/7:** soporte nativo para tareas S4U con bóveda DPAPI en Windows y servicios `systemd` en Linux/Raspberry Pi.
-* **Sistema de activación y recargas sin criptomonedas:** 1 GB gratuito vía HamQTH/Winlink y recargas automáticas por indicativo sin caducidad.
+* **Activación y recargas sin criptomonedas:** 1 GB gratuito vía HamQTH/Winlink y bonos sin caducidad en [ea2nn.com/shacklink/](https://ea2nn.com/shacklink/).
 
 ---
 
 ## Próximas mejoras previstas
 
-### Fase 2 — Instalación 24/7 en 1 clic y audio directo (`v1.2.x`)
-* **Botón de Servicio 24/7 en la aplicación gráfica (`GUI`):** interruptor directo en Windows, Linux y Raspberry Pi para instalar o desinstalar el arranque automático desatendido en un clic (ideal para activar la estación antes de irse de vacaciones y desactivarla al volver sin tocar PowerShell ni terminal).
-* **Audio bidireccional nativo integrado:** canal de audio Opus de baja latencia incorporado directamente en ShackLink para operar SSB/CW en remoto sin depender del audio de Escritorio Remoto ni configurar cables virtuales.
-* **Selección automática del mejor relé:** prueba de latencia (`ping`) automática al arrancar para elegir siempre el nodo relé más cercano y rápido.
-* **Indicador visual de consumo en tiempo real:** barra de progreso y contador de MB/hora en directo dentro de la interfaz gráfica.
+### Fase siguiente — Audio directo y telemetría visual (`v1.3.x`)
+* **Audio bidireccional nativo integrado:** canal de audio Opus de baja latencia incorporado directamente en ShackLink para operar SSB/CW en remoto sin depender del audio de Escritorio Remoto ni cables virtuales.
+* **Indicador visual de consumo en tiempo real:** contador de MB/hora y caudal en directo dentro de la interfaz gráfica.
+* **Firma de código de instalador Windows:** eliminar el aviso inicial de Windows SmartScreen conforme crezca la adopción de la comunidad.
 
-### Fase 3 — Movilidad y gestión de radioclubes (`v1.3.x`)
+### Futuro — Movilidad y gestión de radioclubes (`v1.4.x`)
 * **Cliente ligero para Android / tablet:** conexión rápida desde el móvil para escuchar tu OpenWebRX+ o controlar tu hotspot Pi-Star en portable o en coche.
 * **Modo Multi-Operador para Radioclubes:** gestión de permisos temporales por indicativo para que un radioclub (`EA4RKC`, etc.) pueda ceder el uso de su estación remota a sus socios por franjas horarias.
 * **Arquitectura de control federada y tolerante a desconexiones:** caché local firmada offline para que las estaciones sigan operando de forma autónoma incluso ante cortes de red hacia la API de activación.
