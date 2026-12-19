@@ -1,6 +1,6 @@
 ### Documentación (ES)
-* [Inicio (v1.3.1)](Home)
-* [Audio RX/TX y PTT Remoto](Audio-y-PTT-Remoto)
+* [Inicio (v1.4.0)](Home)
+* [Audio, Vúmetro, CAT y PTT](Audio-y-PTT-Remoto)
 * [Windows 24/7](Windows-Servicio-24x7)
 * [Raspberry Pi y Linux 24/7](RaspberryPi-Linux-24x7)
 * [Perfiles y Puertos](Perfiles-y-Puertos)

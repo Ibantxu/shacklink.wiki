@@ -1,4 +1,4 @@
-# Instalación 24/7 en Raspberry Pi, Linux y macOS (`v1.3.1`)
+# Instalación 24/7 en Raspberry Pi, Linux y macOS (`v1.4.0`)
 
 Rutas de datos: `~/.config/shacklink` (usuario normal) o `/var/lib/shacklink` (servicio `systemd` como `root`).
 

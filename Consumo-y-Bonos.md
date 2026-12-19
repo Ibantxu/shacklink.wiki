@@ -1,4 +1,4 @@
-# Guía de Consumo: ¿Cuántas horas dura cada bono? (`v1.3.1`)
+# Guía de Consumo: ¿Cuántas horas dura cada bono? (`v1.4.0`)
 
 Solo se descuentan los datos enviados en sentido **Estación → Cliente**. Las órdenes CAT y el PTT apenas consumen unos kilobytes, y **los bonos no caducan nunca** ([ea2nn.com/shacklink/](https://ea2nn.com/shacklink/)).
 

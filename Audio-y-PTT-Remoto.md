@@ -1,4 +1,4 @@
-# Audio Bidireccional Opus (RX/TX) y PTT Remoto (`v1.3.1`)
+# Audio Opus (RX/TX), Vúmetro, CAT y PTT Remoto (`v1.4.0`)
 
 ShackLink integra audio bidireccional nativo en códec **Opus** (48 kHz mono, 20 ms) con exclusividad de operador en transmisión.
 
@@ -23,3 +23,7 @@ Desde **`v1.3.1`**, los modos `rts:` y `dtr:` **no bloquean el puerto COM/TTY en
 shacklink client --station MI_SHACK --profile shack --audio-rx --audio-tx
 ```
 *Protecciones:* Watchdog (`500 ms`), TOT (`180 s`), corte por pérdida de foco y filtro automático de entradas `Monitor of...` en Linux.
+
+## 2. Vúmetro RX/TX y Lectura CAT en vivo (`v1.4.0`)
+* **Vúmetros RX/TX (`/api/meters`):** 4 barras en la GUI (estación y cliente, RX y TX) con escala en dBFS, *peak-hold* y testigo `CLIP` para ajustar ganancias sin saturar.
+* **Dial CAT (`/api/cat` y `/api/cat/config`):** muestra frecuencia en MHz, modo, ancho de banda (Hz) y estado `RX` / `PTT ON` usando `rigctld` (`127.0.0.1:4532` en estación / `:14532` por túnel) o `flrig` (`127.0.0.1:12345` en estación / `:22345` por túnel). Puede activarse o cambiarse en caliente.

@@ -1,9 +1,9 @@
-# Documentación Oficial de ShackLink (`v1.3.1`)
+# Documentación Oficial de ShackLink (`v1.4.0`)
 
-Bienvenido a la Wiki de **ShackLink** (`v1.3.1`). Consulta el **[Manual de Uso Completo (Español)](https://github.com/Ibantxu/shacklink/blob/main/docs/MANUAL.md)** o el **[User Manual (English)](https://github.com/Ibantxu/shacklink/blob/main/docs/MANUAL_EN.md)** para la guía lineal de principio a fin.
+Bienvenido a la Wiki de **ShackLink** (`v1.4.0`). Consulta el **[Manual de Uso Completo (Español)](https://github.com/Ibantxu/shacklink/blob/main/docs/MANUAL.md)** o el **[User Manual (English)](https://github.com/Ibantxu/shacklink/blob/main/docs/MANUAL_EN.md)** para la guía lineal de principio a fin.
 
 ### Operación diaria, Audio y PTT
-* **[Audio bidireccional Opus (RX/TX) y PTT remoto](Audio-y-PTT-Remoto)** — Tarjetas de sonido, `flrig`, `hamlib` y apertura bajo demanda (*lazy open*) para convivir con WSJT-X/Z.
+* **[Audio Opus (RX/TX), vúmetro, CAT y PTT remoto](Audio-y-PTT-Remoto)** — Vúmetros en vivo, dial VFO (`rigctld`/`flrig`), tarjetas de sonido y apertura bajo demanda (*lazy open*) para convivir con WSJT-X/Z.
 * **[Perfiles de radio, Packet AX.25, Pi-Star y DVSwitch](Perfiles-y-Puertos)** — Puertos mapeados y modo de seguridad `strict`.
 * **[¿Cuánto duran los datos? Guía de consumo y horas por bono](Consumo-y-Bonos)** — Horas estimadas por actividad.
 * **[Preguntas frecuentes (FAQ)](FAQ)** — SmartScreen, micrófono `Monitor of...`, convivencia COM y rutas de datos.
