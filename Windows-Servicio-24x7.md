@@ -1,4 +1,4 @@
-# Arranque desatendido 24/7 en Windows (`v1.4.0`)
+# Arranque desatendido 24/7 en Windows (`v1.5.0`)
 
 La bóveda local `vault.enc` se cifra con **DPAPI** ligada al usuario de Windows y los datos se guardan en **`%LOCALAPPDATA%\ShackLink`** (conservándose intactos al actualizar o desinstalar).
 

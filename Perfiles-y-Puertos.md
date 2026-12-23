@@ -1,4 +1,4 @@
-# Perfiles de Radio, Packet AX.25, Pi-Star y DVSwitch (`v1.4.0`)
+# Perfiles de Radio, Packet AX.25, Pi-Star y DVSwitch (`v1.5.0`)
 
 Al conectar el cliente, ShackLink mapea únicamente los puertos locales necesarios en `127.0.0.1`:
 

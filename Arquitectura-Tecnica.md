@@ -1,6 +1,8 @@
-# Arquitectura Interna de ShackLink (`v1.4.0`)
+# Arquitectura Interna de ShackLink (`v1.5.0`)
 
-* **Transporte P2P (NKN / TUNA):** claves públicas `Ed25519` sin IP pública ni apertura de puertos, compatible con CGNAT 4G/5G mediante 3 túneles multipath simultáneos.
-* **Seguridad Zero-Trust:** identidad cifrada en `vault.enc` (DPAPI en Windows / AES-256-GCM en Linux/macOS), lista blanca `acl.json`, puertos expuestos solo en `127.0.0.1` y modo `strict` en `config.json`.
-* **Audio Opus, Vúmetros y PTT (`v1.4.0`):** flujo bidireccional Opus (48 kHz mono, 20 ms), medidores RX/TX (`pkg/audio/meter.go` y `/api/meters` con dBFS, *peak-hold* y `CLIP`), mutex exclusivo en TX, Watchdog `500 ms`, TOT `180 s` y apertura bajo demanda (*lazy open*) en `rts:`/`dtr:`.
-* **CAT y estabilidad de sesión (`v1.4.0`):** paquete `pkg/cat` (Hamlib `rigctld` TCP persistente y `flrig` XML-RPC), *keepalive* y *backoff* exponencial en `ncp-go`, timeouts en `ProxyTCP`, apagado ordenado (`SIGINT`/`SIGTERM` y `/api/quit`) y `MinStationBalanceNKN = 0.005` alineado con `TunaExit`.
+* **Transporte P2P (NKN / TUNA):** claves públicas `Ed25519` sin IP pública ni apertura de puertos, compatible con CGNAT 4G/5G mediante 3 túneles multipath simultáneos. Incluye respaldo DNS en Go puro para entornos Android sin `/etc/resolv.conf`.
+* **Seguridad Zero-Trust:** identidad cifrada en `vault.enc` (DPAPI en Windows / AES-256-GCM con clave aleatoria `vault.key` `0600` en Linux, macOS y Android), lista blanca `acl.json`, puertos expuestos solo en `127.0.0.1` y modo `strict` en `config.json`.
+* **Blindaje HTTP local de la GUI (`v1.5.0`):** validación estricta de `Host` y `Origin` (anti-CSRF / DNS Rebinding), token aleatorio de 32 bytes al arrancar, cookie `HttpOnly; SameSite=Strict` y cabecera `X-ShackLink-Token` para API y WebSockets.
+* **Audio Opus, Web Audio, Vúmetros y PTT (`v1.5.0`):** flujo bidireccional Opus (48 kHz mono, 20 ms), puente WebSocket + Web Audio API (`/api/ws/audio/rx` y `/api/ws/audio/tx`), medidores RX/TX (`pkg/audio/meter.go` y `/api/meters` con dBFS, *peak-hold* y `CLIP`), mutex exclusivo en TX, Watchdog `500 ms`, TOT `180 s` y apertura bajo demanda (*lazy open*) en `rts:`/`dtr:`.
+* **Cliente Android mínimo (`v1.5.0`):** empaquetado sin NDK ni `gomobile` (`aapt2` + `javac` + `d8` + `apksigner`), ejecutando el binario Go estático `libshacklink.so` desde un `ForegroundService` (`mediaPlayback`) con `WebView` apuntando a `127.0.0.1:18081`.
+* **CAT y estabilidad de sesión:** paquete `pkg/cat` (Hamlib `rigctld` TCP persistente y `flrig` XML-RPC), *keepalive* y *backoff* exponencial en `ncp-go`, timeouts en `ProxyTCP`, apagado ordenado (`SIGINT`/`SIGTERM` y `/api/quit`), `MinStationBalanceNKN = 0.005` y modo espera con autorecuperación al recibir saldo.
